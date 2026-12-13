@@ -1,299 +1,896 @@
-<!DOCTYPE html>
-<html lang="vi">
+<!doctype html>
+<html lang="vi" class="">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#eef2f8">
-<title>Quỹ Xiaomi · Điểm danh tiết kiệm</title>
-<style>
-:root{--ink:#182033;--muted:#778198;--glass:rgba(255,255,255,.58);--line:rgba(255,255,255,.78);--blue:#4778f5;--green:#2dbb86;--shadow:0 18px 55px rgba(68,86,130,.13)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;background:radial-gradient(ellipse at 15% 5%,#fff 0,transparent 36%),radial-gradient(ellipse at 90% 20%,#dce7ff 0,transparent 34%),linear-gradient(145deg,#edf2fa,#e7ecf6 55%,#f6f7fb);background-attachment:fixed}
-button,input{font:inherit}button{cursor:pointer;border:0}.app{max-width:650px;margin:0 auto;padding:26px 18px 44px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:750;letter-spacing:-.4px}.logo{width:42px;height:42px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.95),rgba(210,225,255,.65));box-shadow:inset 0 1px 0 #fff,0 6px 18px #b7c7e955;font-size:20px}.pill{font-size:12px;color:#65718a;padding:8px 12px;border:1px solid #ffffffad;border-radius:99px;background:#ffffff68;backdrop-filter:blur(20px)}
-h1{font-size:clamp(29px,7vw,40px);letter-spacing:-1.4px;line-height:1.08;margin:0 0 9px;font-weight:780}.sub{color:var(--muted);font-size:14px;line-height:1.5;margin:0 0 22px}.glass{background:var(--glass);border:1px solid var(--line);box-shadow:var(--shadow),inset 0 1px 0 #ffffffc9;backdrop-filter:blur(28px) saturate(1.4);-webkit-backdrop-filter:blur(28px) saturate(1.4);border-radius:27px}
-.hero{padding:22px;margin-bottom:15px;position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:170px;height:170px;right:-70px;top:-90px;border-radius:50%;background:#a7c0ff50;filter:blur(4px);pointer-events:none}.hero-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;font-weight:750;color:#77839d;margin-bottom:8px}.total{font-size:clamp(30px,8vw,42px);letter-spacing:-1.6px;font-weight:790;line-height:1.1}.goal{font-size:13px;color:var(--muted);margin-top:7px}.phone{width:74px;height:92px;flex-shrink:0;display:grid;place-items:center;font-size:44px;border-radius:23px;background:linear-gradient(145deg,#ffffffd9,#dfe8ff9c);box-shadow:inset 0 1px 0 white,0 8px 22px #9eafe533;transform:rotate(5deg)}.progressline{height:10px;border-radius:20px;background:#dce3f2a8;margin:21px 0 10px;overflow:hidden;box-shadow:inset 0 1px 3px #9caaca33}.progress{height:100%;width:0%;border-radius:inherit;background:linear-gradient(90deg,#7aa4ff,#4778f5 70%,#7bc8ff);transition:width .6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 14px #6d9aff88}.stats{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:12px}.stats strong{color:var(--ink)}
-.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:20px}.mini{padding:16px 17px;border-radius:22px}.mini-label{color:var(--muted);font-size:12px;margin-bottom:8px}.mini-val{font-size:21px;font-weight:750;letter-spacing:-.5px}.mini-icon{float:right;font-size:19px}
-.sectionhead{display:flex;align-items:flex-end;justify-content:space-between;margin:23px 2px 12px;gap:12px}.sectionhead h2{font-size:20px;letter-spacing:-.5px;margin:0}.sectionhead p{font-size:12px;color:var(--muted);margin:5px 0 0}.daycount{font-size:12px;color:#5b76ba;background:#e2eaffad;border:1px solid #ffffffb8;padding:7px 10px;border-radius:99px;white-space:nowrap}
-.list-shell{overflow:hidden;padding:8px}.day-list{max-height:380px;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#aabbe9 transparent;padding:3px 3px 7px;scroll-behavior:smooth}.day-list::-webkit-scrollbar{width:5px}.day-list::-webkit-scrollbar-thumb{background:#aabbe9a8;border-radius:9px}.day{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 10px;margin:3px 0;border-radius:19px;background:#ffffff51;border:1px solid #ffffff8a;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .2s,opacity .2s;animation:rise .35s both}.day:hover{background:#ffffffa1;transform:translateY(-1px)}.day.done{background:#e9f9f2a8;border-color:#c4efdf}.day.no-money{background:#f5f6fa9c}.day-badge{width:42px;height:46px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(145deg,#fff,#e6edff);color:#5274ca;font-size:12px;font-weight:800;box-shadow:inset 0 1px 0 #fff}.done .day-badge{background:linear-gradient(145deg,#e3fff3,#c6f2df);color:#20966b}.day-title{font-size:14px;font-weight:750;margin-bottom:4px}.day-note{font-size:11px;color:var(--muted)}.day-amount{font-size:13px;font-weight:750;text-align:right;white-space:nowrap}.day-status{font-size:10px;font-weight:650;color:#269c71;margin-top:4px;text-align:right}.day.no-money .day-status{color:#8992a5}.day-action{display:flex;gap:6px;align-items:center}.smallbtn{padding:9px 10px;border-radius:12px;background:#ffffffc9;border:1px solid #ffffff;color:#4c5d7e;font-size:11px;font-weight:700;box-shadow:0 3px 9px #8394b41a;transition:transform .15s}.smallbtn:active,.primary:active{transform:scale(.96)}.smallbtn.yes{background:linear-gradient(135deg,#6e99ff,#4778f5);color:white;border:0}.smallbtn.no{background:#f0f2f8c9}.day.locked{opacity:.65}.day.locked .day-action{display:none}.future{padding:17px 13px;text-align:center;font-size:12px;color:#8993a9;border:1px dashed #c9d4e8;border-radius:18px;margin:7px 0 2px;background:#ffffff31}
-.empty{padding:28px 15px;text-align:center;color:var(--muted);font-size:13px}.footer{text-align:center;color:#8c95a8;font-size:11px;margin:22px 0 0}
-.modal-backdrop{position:fixed;inset:0;background:#1b274744;backdrop-filter:blur(9px);display:none;align-items:center;justify-content:center;padding:20px;z-index:10}.modal-backdrop.show{display:flex;animation:fade .18s}.modal{width:min(100%,390px);padding:23px;border-radius:28px;background:rgba(248,250,255,.88);border:1px solid white;box-shadow:0 24px 80px #17264b35;backdrop-filter:blur(32px);animation:rise .25s}.modal h3{font-size:22px;margin:0 0 7px;letter-spacing:-.5px}.modal p{font-size:13px;color:var(--muted);margin:0 0 19px}.fieldlabel{font-size:12px;color:#5d6880;font-weight:700;display:block;margin-bottom:8px}.moneyfield{width:100%;border:1px solid #dce4f5;background:#ffffffc9;border-radius:16px;padding:15px;font-size:21px;font-weight:700;color:var(--ink);outline:none;box-shadow:inset 0 1px 3px #9daaca16}.moneyfield:focus{border-color:#88a8ff;box-shadow:0 0 0 4px #7fa1ff22}.modal-actions{display:flex;gap:9px;margin-top:17px}.modal-actions button{flex:1;padding:13px;border-radius:15px;font-weight:750;font-size:13px}.cancel{background:#e9edf6;color:#58647d}.primary{background:linear-gradient(135deg,#729aff,#4778f5);color:white;box-shadow:0 7px 17px #4778f52e}.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#202b42eF;color:#fff;padding:12px 16px;border-radius:14px;font-size:12px;box-shadow:0 10px 30px #17264b33;transition:.25s;z-index:20;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
-@keyframes rise{from{opacity:0;transform:translateY(9px) scale(.99)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes fade{from{opacity:0}to{opacity:1}}
-@media(min-width:560px){.app{padding-top:38px}.day-list{max-height:440px}.hero{padding:27px}.day{padding:14px 13px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Góp Tiền Redmi Note 15 Pro 5G</title>
+  <style>
+    :root {
+      --bg-base: #eef3f1;
+      --bg-grad-1: rgba(16, 185, 129, 0.16);
+      --bg-grad-2: rgba(225, 29, 72, 0.14);
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --glass-bg: linear-gradient(145deg, rgba(255,255,255,0.82), rgba(248,250,252,0.62));
+      --glass-border: rgba(255,255,255,0.86);
+      --glass-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 12px 32px -12px rgba(15,23,42,0.14);
+      --glass-subtle: rgba(255,255,255,0.58);
+      --dock-bg: linear-gradient(180deg, rgba(255,255,255,0.80), rgba(244,248,250,0.68));
+      --droplet-bg: radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,0.96), rgba(235,245,241,0.75));
+      --droplet-border: rgba(255,255,255,0.98);
+      --input-bg: rgba(255,255,255,0.82);
+      --input-border: rgba(148,163,184,0.35);
+      --divider: rgba(15,23,42,0.08);
+      --accent: #059669;
+      --crimson: #e11d48;
+      --amber: #d97706;
+    }
+    html.dark {
+      --bg-base: #07110e;
+      --bg-grad-1: rgba(16, 185, 129, 0.18);
+      --bg-grad-2: rgba(225, 29, 72, 0.18);
+      --text-main: #f8fafc;
+      --text-muted: #94a3b8;
+      --glass-bg: linear-gradient(145deg, rgba(22,36,33,0.76), rgba(13,22,20,0.60));
+      --glass-border: rgba(255,255,255,0.14);
+      --glass-shadow: inset 0 1px 0 rgba(255,255,255,0.16), 0 16px 38px -14px rgba(0,0,0,0.6);
+      --glass-subtle: rgba(20,34,30,0.56);
+      --dock-bg: linear-gradient(180deg, rgba(26,42,38,0.80), rgba(14,24,21,0.74));
+      --droplet-bg: radial-gradient(120% 100% at 50% 0%, rgba(255,255,255,0.28), rgba(32,62,53,0.62));
+      --droplet-border: rgba(255,255,255,0.28);
+      --input-bg: rgba(0,0,0,0.30);
+      --input-border: rgba(255,255,255,0.15);
+      --divider: rgba(255,255,255,0.10);
+      --accent: #10b981;
+      --crimson: #fb7185;
+      --amber: #fbbf24;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 15%, var(--bg-grad-1), transparent 45%),
+        radial-gradient(circle at 85% 20%, var(--bg-grad-2), transparent 45%);
+      color: var(--text-main);
+      height: 100dvh;
+      overflow: hidden;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+    .tabular { font-variant-numeric: tabular-nums; }
+    #snow-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 5;
+    }
+    .shell {
+      position: relative; z-index: 10;
+      max-width: 780px; margin: 0 auto; height: 100dvh;
+      display: flex; flex-direction: column; padding: 12px 14px 0;
+    }
+    header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 6px 2px 12px; gap: 12px; flex-shrink: 0;
+    }
+    header h1 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.02em; }
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      border-radius: 24px;
+    }
+    .glass-subtle {
+      background: var(--glass-subtle);
+      backdrop-filter: blur(14px) saturate(160%);
+      -webkit-backdrop-filter: blur(14px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+    }
+    .btn-theme {
+      min-height: 44px; min-width: 44px; padding: 0 14px;
+      border-radius: 16px; border: 1px solid var(--glass-border);
+      background: var(--glass-subtle); color: var(--text-main);
+      font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: transform 0.16s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-theme:active { transform: scale(0.92); }
+    main { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }
+    .view { display: none; flex-direction: column; height: 100%; gap: 14px; }
+    .view.active { display: flex; animation: viewIn 0.34s cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes viewIn {
+      from { opacity: 0; transform: translateY(10px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .summary-card { padding: 18px 20px; flex-shrink: 0; }
+    .summary-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .kicker { font-size: 0.76rem; color: var(--text-muted); font-weight: 500; margin: 0; }
+    .total-row { margin-top: 6px; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+    .total-val { font-size: 1.65rem; font-weight: 800; letter-spacing: -0.02em; }
+    .target-val { font-size: 0.85rem; color: var(--text-muted); }
+    .pct-val { font-size: 1.65rem; font-weight: 800; color: var(--crimson); text-align: right; }
+    .remain-val { font-size: 0.75rem; color: var(--text-muted); text-align: right; margin-top: 2px; }
+    .bar-track {
+      margin-top: 14px; height: 13px; border-radius: 999px;
+      background: rgba(128,128,128,0.16); padding: 2px; overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%; border-radius: 999px; width: 0%;
+      background: linear-gradient(90deg, #059669, #e11d48, #f59e0b);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .summary-foot {
+      margin-top: 10px; display: flex; justify-content: space-between;
+      font-size: 0.76rem; color: var(--text-muted);
+    }
+    .kinetic-list {
+      flex: 1; overflow-y: auto; padding-bottom: 112px;
+      -webkit-overflow-scrolling: touch; overscroll-behavior-y: contain;
+      scrollbar-width: none;
+    }
+    .kinetic-list::-webkit-scrollbar { display: none; }
+    .kinetic-inner {
+      display: flex; flex-direction: column; gap: 10px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .day-row {
+      padding: 14px 16px; display: flex; align-items: center;
+      justify-content: space-between; gap: 10px;
+      animation: springPop 0.38s cubic-bezier(0.34, 1.45, 0.64, 1);
+    }
+    @keyframes springPop {
+      from { opacity: 0; transform: translateY(16px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .day-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .day-badge {
+      width: 38px; height: 38px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; font-weight: 700;
+    }
+    .day-badge.saved { background: rgba(16,185,129,0.16); color: var(--accent); }
+    .day-badge.skipped { background: rgba(148,163,184,0.16); color: var(--text-muted); }
+    .day-title { font-size: 0.9rem; font-weight: 600; }
+    .day-sub { font-size: 0.76rem; color: var(--text-muted); margin-top: 2px; }
+    .day-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .day-amt { font-size: 0.92rem; font-weight: 700; }
+    .day-amt.saved { color: var(--accent); }
+    .day-amt.skipped { color: var(--text-muted); }
+    .btn-edit {
+      min-height: 40px; min-width: 40px; border-radius: 12px; border: none;
+      background: transparent; color: var(--text-muted); cursor: pointer;
+      font-size: 0.78rem; font-weight: 600; padding: 0 8px;
+    }
+    .active-card { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+    .active-card.shake { animation: shakeX 0.36s ease; }
+    @keyframes shakeX {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px); }
+      50% { transform: translateX(7px); }
+      75% { transform: translateX(-4px); }
+    }
+    .input-wrap { position: relative; }
+    .input-box {
+      width: 100%; min-height: 52px; border-radius: 16px;
+      padding: 10px 44px 10px 16px;
+      background: var(--input-bg); border: 1px solid var(--input-border);
+      color: var(--text-main); font-size: 1.15rem; font-weight: 700;
+      outline: none;
+    }
+    .input-box:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(16,185,129,0.2); }
+    .input-note {
+      width: 100%; min-height: 42px; border-radius: 14px; padding: 8px 14px;
+      background: var(--input-bg); border: 1px solid var(--input-border);
+      color: var(--text-main); font-size: 0.85rem; outline: none;
+    }
+    .suffix {
+      position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+      font-weight: 700; color: var(--text-muted); pointer-events: none;
+    }
+    .preview-line { font-size: 0.76rem; color: var(--accent); font-weight: 600; margin: 4px 0 0; min-height: 16px; }
+    .presets { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+    .preset-btn {
+      min-height: 40px; padding: 0 14px; border-radius: 12px;
+      border: 1px solid var(--input-border); background: var(--glass-subtle);
+      color: var(--text-main); font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; white-space: nowrap; flex-shrink: 0;
+      transition: transform 0.15s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .preset-btn:active { transform: scale(0.91); }
+    .preset-btn.selected { background: var(--accent); color: #fff; border-color: transparent; }
+    .actions { display: grid; grid-template-columns: 2fr 3fr; gap: 10px; }
+    .btn-skip, .btn-save {
+      min-height: 48px; border-radius: 16px; font-size: 0.9rem; font-weight: 700;
+      cursor: pointer; border: none;
+      transition: transform 0.16s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .btn-skip:active, .btn-save:active { transform: scale(0.94); }
+    .btn-skip {
+      background: rgba(148,163,184,0.16); color: var(--text-main);
+      border: 1px solid var(--input-border);
+    }
+    .btn-save {
+      background: linear-gradient(135deg, #059669, #0d9488); color: #fff;
+      box-shadow: 0 10px 24px -10px rgba(5,150,105,0.6);
+    }
+    .error-msg { font-size: 0.78rem; color: var(--crimson); font-weight: 600; margin: 0; }
 
-/* Liquid Glass navigation, tactile feedback and themes */
-body{padding-bottom:112px;transition:background .45s,color .35s}.app{padding-bottom:22px}.tab-panel{display:none;animation:panelIn .38s cubic-bezier(.2,.8,.2,1) both}.tab-panel.active{display:block}@keyframes panelIn{from{opacity:0;transform:translateY(13px) scale(.99);filter:blur(2px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
-.taskbar{position:fixed;z-index:8;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%);width:min(440px,calc(100% - 28px));display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:7px;border-radius:25px;background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.86);box-shadow:0 14px 45px #29395b2b,inset 0 1px 0 #fff;backdrop-filter:blur(32px) saturate(1.65);-webkit-backdrop-filter:blur(32px) saturate(1.65);isolation:isolate}
-.taskbar-indicator{position:absolute;z-index:-1;top:7px;bottom:7px;left:7px;width:calc((100% - 14px - 8px)/3);border-radius:19px;background:linear-gradient(145deg,#ffffffdd,#dbe6ffb8);border:1px solid #ffffffdb;box-shadow:0 5px 16px #6687d51f,inset 0 1px 0 white;transition:transform .48s cubic-bezier(.2,.85,.25,1.25),background .35s;pointer-events:none}
-.tab-button{min-height:54px;border-radius:18px;background:transparent;color:#73809a;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:11px;font-weight:700;transition:transform .22s cubic-bezier(.2,.8,.2,1),color .25s;position:relative;touch-action:manipulation}.tab-button .tab-icon{font-size:20px;line-height:21px}.tab-button.active{color:#345fc6}.tab-button:active{transform:scale(.88) translateY(1px)}button:active,.setting-card:active{transition-duration:.08s}.tap-bump{animation:bump .32s cubic-bezier(.2,.8,.2,1)}@keyframes bump{0%{transform:scale(1)}38%{transform:scale(.94)}72%{transform:scale(1.025)}100%{transform:scale(1)}}
-.setting-card{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px;margin:0 0 12px;border-radius:23px}.setting-copy{display:flex;flex-direction:column;gap:5px}.setting-copy strong{font-size:14px}.setting-copy span,.progress-note p{font-size:12px;color:var(--muted);line-height:1.5}.setting-icon{font-size:20px}.theme-switch{display:flex;gap:4px;padding:4px;border-radius:15px;background:#dfe6f4a8}.theme-choice{padding:9px 10px;border-radius:11px;background:transparent;color:var(--muted);font-size:11px;font-weight:750;white-space:nowrap;transition:transform .2s,background .25s}.theme-choice.active{background:#ffffffdd;color:#3d64c5;box-shadow:0 2px 8px #43577c18}.toggle{position:relative;display:inline-flex;flex-shrink:0}.toggle input{position:absolute;opacity:0;width:1px;height:1px}.toggle-track{width:47px;height:28px;border-radius:99px;background:#c7cedc;box-shadow:inset 0 1px 3px #69758a33;transition:background .25s;position:relative}.toggle-track:after{content:"";position:absolute;width:22px;height:22px;left:3px;top:3px;border-radius:50%;background:white;box-shadow:0 2px 6px #1d2b472e;transition:transform .28s cubic-bezier(.2,.8,.2,1.2)}.toggle input:checked+.toggle-track{background:#638af5}.toggle input:checked+.toggle-track:after{transform:translateX(19px)}.progress-note{padding:19px;border-radius:23px}.progress-note h2{font-size:19px;margin:5px 0}.progress-note p{margin:0}
-body[data-theme="dark"]{--ink:#f1f4fc;--muted:#a7b0c5;--glass:rgba(32,40,60,.68);--line:rgba(255,255,255,.13);--shadow:0 18px 55px rgba(0,0,0,.23);background:radial-gradient(ellipse at 15% 5%,#27344d 0,transparent 36%),radial-gradient(ellipse at 90% 20%,#202e4b 0,transparent 34%),linear-gradient(145deg,#111827,#171f30 55%,#101622);color:var(--ink)}body[data-theme="dark"] .pill,body[data-theme="dark"] .taskbar{background:rgba(26,34,51,.74);border-color:#ffffff20;color:#c1cbe0}body[data-theme="dark"] .taskbar-indicator{background:linear-gradient(145deg,#42516cdd,#293750e8);border-color:#ffffff20}body[data-theme="dark"] .tab-button{color:#a9b4ca}body[data-theme="dark"] .tab-button.active{color:#dce6ff}body[data-theme="dark"] .smallbtn{background:#303b53;color:#e2e9f8;border-color:#52617b}body[data-theme="dark"] .smallbtn.yes{background:linear-gradient(135deg,#6e99ff,#4778f5);color:white}body[data-theme="dark"] .smallbtn.no,body[data-theme="dark"] .theme-switch{background:#30394d}body[data-theme="dark"] .theme-choice.active{background:#53678d;color:#fff}body[data-theme="dark"] .day{background:#ffffff08;border-color:#ffffff12}body[data-theme="dark"] .day.done{background:#1a493b88;border-color:#2c7059}body[data-theme="dark"] .day.no-money{background:#ffffff08}body[data-theme="dark"] .day-badge{background:linear-gradient(145deg,#3b4965,#29354d);color:#d5e1ff}body[data-theme="dark"] .done .day-badge{background:linear-gradient(145deg,#235d4a,#174332);color:#a5f2d2}body[data-theme="dark"] .progressline{background:#ffffff17}body[data-theme="dark"] .phone,body[data-theme="dark"] .logo{background:linear-gradient(145deg,#34425e,#222f49);box-shadow:inset 0 1px 0 #ffffff22,0 8px 22px #0002}body[data-theme="dark"] .modal{background:rgba(29,38,57,.96);border-color:#ffffff22}body[data-theme="dark"] .moneyfield{background:#182236;color:#f1f4fc;border-color:#46536b}body[data-theme="dark"] .cancel{background:#354159;color:#e2e9f8}body[data-theme="dark"] .daycount{background:#293858;color:#c7d7ff;border-color:#ffffff18}body[data-theme="dark"] .future{border-color:#45516a;background:#ffffff05}
-@media(prefers-reduced-motion:reduce){.tab-panel{animation:none}.taskbar-indicator,.tab-button,.toggle-track,.toggle-track:after{transition:none}}
+    /* Progress View */
+    .scroll-page { flex: 1; overflow-y: auto; padding-bottom: 112px; scrollbar-width: none; display: flex; flex-direction: column; gap: 14px; }
+    .scroll-page::-webkit-scrollbar { display: none; }
+    .orb-wrap { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 24px 20px; gap: 14px; }
+    .orb {
+      position: relative; width: 144px; height: 144px; border-radius: 50%;
+      border: 2px solid var(--glass-border); background: rgba(128,128,128,0.08);
+      overflow: hidden; display: flex; align-items: center; justify-content: center;
+    }
+    .orb-fill {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 0%;
+      background: linear-gradient(180deg, rgba(225,29,72,0.78), rgba(5,150,105,0.88));
+      transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .orb-pct {
+      position: relative; z-index: 2; font-size: 1.6rem; font-weight: 800;
+      padding: 6px 12px; border-radius: 14px; background: var(--glass-subtle);
+    }
+    .stats-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .stat-card { padding: 16px; }
+    .stat-label { font-size: 0.75rem; color: var(--text-muted); }
+    .stat-val { font-size: 1.1rem; font-weight: 800; margin-top: 6px; }
 
+    /* Settings View */
+    .settings-card { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+    .setting-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .switch {
+      width: 54px; height: 32px; border-radius: 999px; border: none; padding: 4px;
+      background: rgba(148,163,184,0.35); cursor: pointer; position: relative;
+      transition: background 0.25s ease; flex-shrink: 0;
+    }
+    .switch.on { background: var(--accent); }
+    .switch-knob {
+      width: 24px; height: 24px; border-radius: 50%; background: #fff;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      transition: transform 0.28s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .switch.on .switch-knob { transform: translateX(22px); }
 
-/* Version 3.0 · water-glass, swipe navigation and richer tactile motion */
-.taskbar{overflow:hidden;transform:translateX(-50%) translateZ(0);will-change:backdrop-filter;}
-.taskbar:before{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,#ffffff55 0%,transparent 35%,#8fb5ff13 70%,#ffffff30 100%);z-index:-1}
-.taskbar-liquid{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;opacity:.9;background:radial-gradient(ellipse 34px 24px at 17% 18%,#ffffffa8 0%,#ffffff45 35%,transparent 75%),radial-gradient(ellipse 24px 18px at 48% 82%,#a9c8ff55 0%,#ffffff24 48%,transparent 78%),radial-gradient(ellipse 32px 22px at 83% 24%,#ffffff82 0%,#b9d2ff35 45%,transparent 78%);filter:blur(1.2px);animation:waterDrift 7s ease-in-out infinite alternate}
-.taskbar-indicator:after{content:"";position:absolute;inset:2px;border-radius:inherit;background:radial-gradient(ellipse at 28% 12%,#ffffffd9 0%,#ffffff55 24%,transparent 62%),linear-gradient(145deg,#ffffff30,#a9c7ff20);box-shadow:inset 0 1px 5px #ffffffa8,inset 0 -3px 8px #8caeff20;pointer-events:none}
-@keyframes waterDrift{0%{transform:translateX(-3px) scale(1);filter:blur(1.2px)}100%{transform:translateX(4px) scale(1.035);filter:blur(2px)}}
-.tab-panel.active{animation:swipeSettle .48s cubic-bezier(.16,1,.3,1) both}
-@keyframes swipeSettle{0%{opacity:.45;transform:translate3d(var(--enter-x,18px),8px,0) scale(.985);filter:blur(3px)}65%{opacity:1;transform:translate3d(0,-1px,0) scale(1.004);filter:blur(0)}100%{transform:translate3d(0,0,0) scale(1)}}
-.tab-button.active .tab-icon{animation:iconPop .38s cubic-bezier(.2,.9,.25,1.35)}
-@keyframes iconPop{0%{transform:scale(.75) translateY(2px)}65%{transform:scale(1.18) translateY(-2px)}100%{transform:scale(1)}}
-.taskbar.ripple{animation:barRipple .42s ease-out}@keyframes barRipple{0%{box-shadow:0 14px 45px #29395b2b,inset 0 1px 0 #fff}45%{box-shadow:0 14px 48px #668ff05a,inset 0 0 0 2px #ffffffa8}100%{box-shadow:0 14px 45px #29395b2b,inset 0 1px 0 #fff}}
-@media(prefers-reduced-motion:reduce){.taskbar-liquid{animation:none}.tab-panel.active,.tab-button.active .tab-icon,.taskbar.ripple{animation:none}}
-
-</style>
+    /* Liquid Glass Droplet Taskbar */
+    .dock-wrap {
+      position: fixed; bottom: 14px; left: 50%; transform: translateX(-50%);
+      width: calc(100% - 24px); max-width: 440px; z-index: 30;
+    }
+    .dock {
+      position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+      padding: 6px; border-radius: 30px;
+      background: var(--dock-bg);
+      backdrop-filter: blur(26px) saturate(200%);
+      -webkit-backdrop-filter: blur(26px) saturate(200%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+    }
+    .droplet {
+      position: absolute; top: 6px; bottom: 6px; left: 6px;
+      width: calc((100% - 12px) / 3); border-radius: 24px;
+      background: var(--droplet-bg);
+      border: 1px solid var(--droplet-border);
+      box-shadow: inset 0 2px 3px rgba(255,255,255,0.45), 0 8px 20px -4px rgba(0,0,0,0.25);
+      transition: transform 0.42s cubic-bezier(0.34, 1.4, 0.64, 1);
+      pointer-events: none; z-index: 1;
+    }
+    .droplet.squish {
+      animation: dropletStretch 0.38s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    @keyframes dropletStretch {
+      0% { scale: 1 1; }
+      35% { scale: 1.18 0.84; }
+      70% { scale: 0.96 1.04; }
+      100% { scale: 1 1; }
+    }
+    .dock-btn {
+      position: relative; z-index: 2; min-height: 52px; border: none;
+      background: transparent; color: var(--text-muted); cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 2px; font-size: 0.72rem; font-weight: 700;
+      transition: color 0.2s ease, transform 0.2s cubic-bezier(0.34,1.56,0.64,1);
+    }
+    .dock-btn.active { color: var(--text-main); transform: translateY(-1px) scale(1.04); }
+    .dock-btn svg { width: 20px; height: 20px; }
+    .dock-btn.active svg { color: var(--crimson); }
+  </style>
 </head>
 <body>
-<main class="app">
-  <div class="top"><div class="brand"><div class="logo">✦</div><span>Quỹ Xiaomi</span></div><div class="pill">LIQUID GLASS · 03</div></div>
-  <section class="tab-panel active" id="tab-contribute" data-panel="contribute">
-    <h1>Mỗi ngày một chút.<br>Chạm tới Xiaomi.</h1>
-    <p class="sub">Điểm danh tiết kiệm mỗi ngày để dành cho chiếc Redmi Note 15 Pro 5G của bạn.</p>
-    <div class="sectionhead"><div><h2>Hành trình tiết kiệm</h2><p>Góp tiền hoặc chọn “Không” cho hôm nay.</p></div><div class="daycount" id="dayCount">Ngày 1</div></div>
-    <section class="glass list-shell"><div class="day-list" id="dayList" aria-label="Danh sách ngày tiết kiệm"></div></section>
-    <div class="footer">Dữ liệu được lưu trên trình duyệt này · Made for your next phone ✦</div>
-  </section>
-  <section class="tab-panel" id="tab-progress" data-panel="progress">
-    <h1>Tiến trình của bạn</h1><p class="sub">Mỗi khoản tiết kiệm đưa bạn gần hơn đến chiếc điện thoại mới.</p>
-    <section class="glass hero">
-      <div class="hero-head"><div><div class="eyebrow">Tổng tiền đã góp</div><div class="total" id="total">0 ₫</div><div class="goal">Mục tiêu quỹ: <strong>6.500.000 ₫</strong></div></div><div class="phone" aria-hidden="true">📱</div></div>
-      <div class="progressline"><div class="progress" id="progress"></div></div>
-      <div class="stats"><span id="percent">0% hoàn thành</span><span>Còn <strong id="remaining">6.500.000 ₫</strong></span></div>
-    </section>
-    <section class="summary"><div class="glass mini"><span class="mini-icon">📅</span><div class="mini-label">Ngày đã điểm danh</div><div class="mini-val" id="daysDone">0 ngày</div></div><div class="glass mini"><span class="mini-icon">✨</span><div class="mini-label">Trung bình mỗi ngày</div><div class="mini-val" id="average">0 ₫</div></div></section>
-    <section class="glass progress-note"><div class="eyebrow">Mục tiêu</div><h2>Redmi Note 15 Pro 5G</h2><p>Quỹ sẽ tự cập nhật mỗi khi bạn ghi nhận khoản góp hoặc chỉnh sửa ngày đã lưu.</p></section>
-  </section>
-  <section class="tab-panel" id="tab-settings" data-panel="settings">
-    <h1>Cài đặt</h1><p class="sub">Tuỳ chỉnh giao diện theo sở thích của bạn.</p>
-    <section class="glass setting-card"><div class="setting-copy"><strong>Giao diện</strong><span>Chọn chế độ sáng hoặc tối</span></div><div class="theme-switch" role="group" aria-label="Chọn giao diện"><button type="button" class="theme-choice active" data-theme-choice="light">☀️ Sáng</button><button type="button" class="theme-choice" data-theme-choice="dark">🌙 Tối</button></div></section>
-    <section class="glass setting-card"><div class="setting-copy"><strong>Phản hồi vật lý</strong><span>Rung nhẹ khi thiết bị hỗ trợ</span></div><label class="toggle"><input type="checkbox" id="hapticsToggle" checked><span class="toggle-track"></span></label></section>
-    <section class="glass setting-card"><div class="setting-copy"><strong>Âm thanh phản hồi</strong><span>Âm chạm nhẹ khi chuyển mục và thao tác</span></div><label class="toggle"><input type="checkbox" id="soundToggle" checked><span class="toggle-track"></span></label></section>
-    <section class="glass setting-card"><div class="setting-copy"><strong>Dữ liệu tiết kiệm</strong><span>Dữ liệu lưu cục bộ trên trình duyệt này.</span></div><span class="setting-icon">🔒</span></section>
-    <div class="footer">Quỹ Xiaomi · Phiên bản 3.0</div>
-  </section>
-</main>
-<nav class="taskbar" id="taskbar" aria-label="Điều hướng chính"><div class="taskbar-liquid" aria-hidden="true"></div><div class="taskbar-indicator" id="taskbarIndicator"></div><button class="tab-button active" data-tab="contribute" type="button"><span class="tab-icon">＋</span><span>Góp tiền</span></button><button class="tab-button" data-tab="progress" type="button"><span class="tab-icon">◔</span><span>Tiến trình</span></button><button class="tab-button" data-tab="settings" type="button"><span class="tab-icon">⚙</span><span>Cài đặt</span></button></nav>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
 
-<div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-  <form class="modal" id="moneyForm">
-    <h3 id="modalTitle">Hôm nay bạn góp bao nhiêu?</h3>
-    <p id="modalSub">Mọi khoản nhỏ đều đưa bạn gần mục tiêu hơn.</p>
-    <label class="fieldlabel" for="moneyInput">Số tiền (VNĐ)</label>
-    <input class="moneyfield" id="moneyInput" inputmode="numeric" autocomplete="off" placeholder="Ví dụ: 20.000" required>
-    <div class="modal-actions"><button class="cancel" type="button" id="cancelModal">Hủy</button><button class="primary" type="submit">Lưu ngày này</button></div>
-  </form>
-</div>
-<div class="toast" id="toast" role="status"></div>
-<script>
-(() => {
-  const GOAL = 6500000;
-  const KEY = 'xiaomi_savings_attendance_v1';
-  const $ = id => document.getElementById(id);
-  let data = loadData();
-  let selectedDay = null;
-  let toastTimer;
+  <div class="shell">
+    <header>
+      <h1 id="header-title">Quỹ Redmi Note 15 Pro 5G</h1>
+      <button type="button" class="btn-theme" id="quick-theme-btn">Sáng / Tối</button>
+    </header>
 
-  function loadData() {
-    try {
-      const raw = JSON.parse(localStorage.getItem(KEY) || '{}');
-      return raw && typeof raw === 'object' && raw.days && typeof raw.days === 'object' ? raw : {days:{}};
-    } catch { return {days:{}}; }
-  }
-  function save() {
-    try { localStorage.setItem(KEY, JSON.stringify(data)); }
-    catch { showToast('Không thể lưu dữ liệu trên trình duyệt này.'); }
-  }
-  function money(n) {
-    return new Intl.NumberFormat('vi-VN', {maximumFractionDigits:0}).format(n) + ' ₫';
-  }
-  function currentDay() {
-    const entries = Object.keys(data.days).map(Number).filter(n => Number.isInteger(n) && n > 0);
-    let day = 1;
-    while (data.days[day] && (data.days[day].status === 'saved' || data.days[day].status === 'no')) day++;
-    return day;
-  }
-  function stats() {
-    const entries = Object.values(data.days).filter(x => x && (x.status === 'saved' || x.status === 'no'));
-    const total = entries.reduce((sum,x) => sum + (x.status === 'saved' ? Math.max(0, Number(x.amount)||0) : 0), 0);
-    const count = entries.length;
-    const paidDays = entries.filter(x => x.status === 'saved' && Number(x.amount)>0).length;
-    const percent = Math.min(100, total / GOAL * 100);
-    $('total').textContent = money(total);
-    $('progress').style.width = percent + '%';
-    $('percent').textContent = (percent >= 10 ? percent.toFixed(1) : percent.toFixed(2)).replace(/\.0$/,'') + '% hoàn thành';
-    $('remaining').textContent = money(Math.max(0, GOAL-total));
-    $('daysDone').textContent = count + (count === 1 ? ' ngày' : ' ngày');
-    $('average').textContent = money(count ? Math.round(total/count) : 0);
-    $('dayCount').textContent = 'Ngày ' + currentDay();
-  }
-  function render() {
-    stats();
-    const list = $('dayList');
-    const next = currentDay();
-    const visible = Math.max(7, Math.min(10, next + 2));
-    list.innerHTML = '';
-    for (let day=1; day<=visible; day++) {
-      const entry = data.days[day];
-      const isNext = day === next;
-      const done = entry && (entry.status === 'saved' || entry.status === 'no');
-      const row = document.createElement('article');
-      row.className = 'day' + (entry?.status === 'saved' ? ' done' : '') + (entry?.status === 'no' ? ' no-money' : '') + (!done && !isNext ? ' locked' : '');
-      row.style.animationDelay = Math.min(day,8)*22 + 'ms';
-      const badge = document.createElement('div'); badge.className='day-badge'; badge.textContent=String(day).padStart(2,'0');
-      const info = document.createElement('div');
-      const title = document.createElement('div'); title.className='day-title'; title.textContent = 'Ngày ' + day;
-      const note = document.createElement('div'); note.className='day-note';
-      if (entry?.status === 'saved') note.textContent = entry.amount > 0 ? 'Đã ghi nhận khoản tiết kiệm' : 'Đã điểm danh';
-      else if (entry?.status === 'no') note.textContent = 'Hôm nay chưa có khoản góp';
-      else if (isNext) note.textContent = 'Đang chờ bạn điểm danh';
-      else note.textContent = 'Sẽ mở sau ngày trước';
-      info.append(title,note);
-      const action = document.createElement('div'); action.className='day-action';
-      if (done) {
-        const amount = document.createElement('div'); amount.className='day-amount';
-        amount.textContent = entry.status === 'saved' ? money(entry.amount) : '0 ₫';
-        const status = document.createElement('div'); status.className='day-status'; status.textContent = entry.status === 'saved' ? '✓ Đã góp' : '— Không góp';
-        const stack = document.createElement('div'); stack.append(amount,status);
-        action.append(stack);
-        // Allow correcting a day without changing the one-at-a-time progression.
-        const edit = document.createElement('button'); edit.className='smallbtn'; edit.type='button'; edit.textContent='Sửa';
-        edit.setAttribute('aria-label','Sửa số tiền ngày '+day);
-        edit.addEventListener('click',()=>openModal(day));
-        action.append(edit);
-      } else if (isNext) {
-        const yes = document.createElement('button'); yes.className='smallbtn yes'; yes.type='button'; yes.textContent='＋ Góp';
-        yes.addEventListener('click',()=>openModal(day));
-        const no = document.createElement('button'); no.className='smallbtn no'; no.type='button'; no.textContent='Không';
-        no.addEventListener('click',()=>markNo(day));
-        action.append(yes,no);
-      } else {
-        const wait = document.createElement('div'); wait.className='day-status'; wait.textContent='Chờ mở khóa'; action.append(wait);
+    <main>
+      <!-- Tab 1: Góp tiền -->
+      <section id="view-checkin" class="view active">
+        <div class="glass summary-card">
+          <div class="summary-top">
+            <div>
+              <p class="kicker" id="summary-kicker">Xiaomi Redmi Note 15 Pro 5G · Mục tiêu 6.500.000 đ</p>
+              <div class="total-row">
+                <span class="total-val tabular" id="summary-total">0 đ</span>
+                <span class="target-val tabular" id="summary-target">/ 6.500.000 đ</span>
+              </div>
+            </div>
+            <div>
+              <div class="pct-val tabular" id="summary-pct">0,0%</div>
+              <div class="remain-val tabular" id="summary-remain">Còn 6.500.000 đ</div>
+            </div>
+          </div>
+          <div class="bar-track"><div class="bar-fill" id="summary-bar"></div></div>
+          <div class="summary-foot tabular">
+            <span id="summary-days">Đã điểm danh 0 ngày</span>
+            <span id="summary-split">0 ngày góp · 0 ngày không</span>
+          </div>
+        </div>
+
+        <div class="kinetic-list" id="kinetic-list">
+          <div class="kinetic-inner" id="kinetic-inner">
+            <div id="days-container"></div>
+            <div class="glass active-card" id="active-day-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <div>
+                  <div style="font-size:0.76rem;font-weight:700;color:var(--crimson);" id="next-day-kicker">Điểm danh hôm nay · Ngày 1</div>
+                  <div style="font-size:1.1rem;font-weight:700;margin-top:2px;" id="next-day-date">Hôm nay</div>
+                </div>
+                <button type="button" id="clear-input-btn" class="btn-edit" style="display:none;">Xoá số</button>
+              </div>
+              <div>
+                <div class="input-wrap">
+                  <input id="amount-input" class="input-box tabular" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Nhập số tiền góp (vd: 240000)" />
+                  <span class="suffix">đ</span>
+                </div>
+                <p class="preview-line tabular" id="live-preview"></p>
+              </div>
+              <div class="presets" id="presets-row"></div>
+              <input id="note-input" class="input-note" type="text" maxlength="120" placeholder="Ghi chú ngắn (tuỳ chọn)" />
+              <p class="error-msg" id="error-msg" style="display:none;"></p>
+              <div class="actions">
+                <button type="button" class="btn-skip" id="btn-skip">Không</button>
+                <button type="button" class="btn-save" id="btn-save">✓ Tích góp tiền</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 2: Tiến trình -->
+      <section id="view-progress" class="view">
+        <div class="scroll-page">
+          <div class="glass orb-wrap">
+            <div class="orb">
+              <div class="orb-fill" id="orb-fill"></div>
+              <span class="orb-pct tabular" id="orb-pct">0,0%</span>
+            </div>
+            <div>
+              <div style="font-size:1.5rem;font-weight:800;" class="tabular" id="prog-total">0 đ</div>
+              <p style="margin:4px 0 0;font-size:0.85rem;color:var(--text-muted);" id="prog-remain">Còn thiếu 6.500.000 đ</p>
+            </div>
+          </div>
+          <div class="stats-grid">
+            <div class="glass stat-card">
+              <div class="stat-label">Trung bình mỗi ngày</div>
+              <div class="stat-val tabular" id="stat-avg">0 đ</div>
+            </div>
+            <div class="glass stat-card">
+              <div class="stat-label">Số ngày có góp</div>
+              <div class="stat-val tabular" id="stat-saved-days">0 / 0 ngày</div>
+            </div>
+            <div class="glass stat-card">
+              <div class="stat-label">Dự kiến hoàn thành</div>
+              <div class="stat-val tabular" id="stat-eta">Chưa có dữ liệu</div>
+            </div>
+            <div class="glass stat-card">
+              <div class="stat-label">Ngày không có tiền</div>
+              <div class="stat-val tabular" id="stat-skip-days">0 ngày</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tab 3: Cài đặt -->
+      <section id="view-settings" class="view">
+        <div class="scroll-page">
+          <div class="glass settings-card">
+            <h2 style="margin:0;font-size:1.05rem;">Giao diện &amp; Cảm giác</h2>
+            <div class="setting-row">
+              <div>
+                <div style="font-size:0.9rem;font-weight:600;">Giao diện Tối (Giáng Sinh)</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);">Chuyển đổi chế độ Sáng / Tối</div>
+              </div>
+              <button type="button" class="switch" id="sw-theme" aria-label="Giao diện tối"><div class="switch-knob"></div></button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div style="font-size:0.9rem;font-weight:600;">Âm thanh giọt nước êm</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);">Phát âm thanh khi chạm và điểm danh</div>
+              </div>
+              <button type="button" class="switch" id="sw-sound" aria-label="Âm thanh"><div class="switch-knob"></div></button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div style="font-size:0.9rem;font-weight:600;">Hiệu ứng rung phản hồi</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);">Rung nhẹ trên thiết bị hỗ trợ</div>
+              </div>
+              <button type="button" class="switch" id="sw-haptic" aria-label="Rung"><div class="switch-knob"></div></button>
+            </div>
+            <div class="setting-row">
+              <div>
+                <div style="font-size:0.9rem;font-weight:600;">Tuyết rơi Giáng Sinh</div>
+                <div style="font-size:0.75rem;color:var(--text-muted);">Tuyết rơi nhẹ trên nền kính</div>
+              </div>
+              <button type="button" class="switch" id="sw-snow" aria-label="Tuyết rơi"><div class="switch-knob"></div></button>
+            </div>
+          </div>
+
+          <div class="glass settings-card">
+            <h2 style="margin:0;font-size:1.05rem;">Mục tiêu &amp; Dữ liệu</h2>
+            <div class="input-wrap">
+              <input id="goal-amount-input" class="input-box tabular" type="text" inputmode="numeric" pattern="[0-9]*" placeholder="Số tiền mục tiêu" />
+              <span class="suffix">đ</span>
+            </div>
+            <div style="display:flex;gap:10px;">
+              <button type="button" class="btn-save" id="btn-save-goal" style="flex:1;">Lưu mục tiêu</button>
+              <button type="button" class="btn-skip" id="btn-reset-all" style="flex:1;">Đặt lại tất cả</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Liquid Glass Water-Droplet Taskbar -->
+  <nav class="dock-wrap" aria-label="Thanh điều hướng">
+    <div class="dock">
+      <div class="droplet" id="dock-droplet"></div>
+      <button type="button" class="dock-btn active" data-tab="checkin" data-idx="0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/></svg>
+        <span>Góp tiền</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="progress" data-idx="1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 7 13.5 15.5 8.5 10.5 2 17"/><path d="M16 7h6v6"/></svg>
+        <span>Tiến trình</span>
+      </button>
+      <button type="button" class="dock-btn" data-tab="settings" data-idx="2">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4H14M10 4H3M21 12H12M8 12H3M21 20H16M12 20H3M14 2v4M8 10v4M16 18v4"/></svg>
+        <span>Cài đặt</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    (function () {
+      const DAYS_KEY = 'redmi_savings_days_html_v1';
+      const SETTINGS_KEY = 'redmi_savings_settings_html_v1';
+      const INITIAL_DAYS = [];
+      const INITIAL_SETTINGS = {"targetAmount":6500000,"targetName":"Xiaomi Redmi Note 15 Pro 5G","theme":"light","soundEnabled":true,"hapticsEnabled":true,"snowEnabled":true,"startDate":"2026-12-13"};
+
+      let days = [];
+      let settings = Object.assign({
+        targetAmount: 6500000,
+        targetName: 'Xiaomi Redmi Note 15 Pro 5G',
+        theme: 'dark',
+        soundEnabled: true,
+        hapticsEnabled: true,
+        snowEnabled: true,
+        startDate: new Date().toISOString().slice(0, 10)
+      }, INITIAL_SETTINGS);
+
+      try {
+        const savedD = localStorage.getItem(DAYS_KEY);
+        days = savedD ? JSON.parse(savedD) : INITIAL_DAYS;
+        const savedS = localStorage.getItem(SETTINGS_KEY);
+        if (savedS) settings = Object.assign(settings, JSON.parse(savedS));
+      } catch (e) {
+        days = INITIAL_DAYS;
       }
-      row.append(badge,info,action); list.append(row);
-    }
-    const future = document.createElement('div'); future.className='future';
-    future.textContent = '✦ Ngày tiếp theo sẽ xuất hiện khi bạn hoàn tất ngày ' + next + '.';
-    list.append(future);
-  }
-  function openModal(day) {
-    selectedDay = day;
-    $('modalTitle').textContent = 'Tiết kiệm · Ngày ' + day;
-    $('modalSub').textContent = 'Nhập số tiền bạn đã dành ra hôm nay.';
-    const old = data.days[day];
-    $('moneyInput').value = old?.status === 'saved' ? String(old.amount) : '';
-    $('modalBackdrop').classList.add('show');
-    setTimeout(()=>$('moneyInput').focus(),60);
-  }
-  function closeModal() {
-    $('modalBackdrop').classList.remove('show');
-    selectedDay = null;
-  }
-  function markNo(day) {
-    data.days[day] = {status:'no', amount:0, updatedAt:new Date().toISOString()};
-    save(); render(); showToast('Đã ghi nhận ngày không góp tiền.');
-    const list = $('dayList'); list.scrollTo({top:list.scrollHeight,behavior:'smooth'});
-  }
-  // Không tự chèn dấu phân cách khi đang gõ vì con trỏ có thể nhảy vị trí
-  // và làm số tiền bị nhân đôi trên một số trình duyệt.
-  $('moneyInput').addEventListener('input', e => {
-    e.target.value = e.target.value.replace(/[^\d.]/g, '');
-  });
-  $('moneyForm').addEventListener('submit', e => {
-    e.preventDefault();
-    if (selectedDay === null) return;
-    const amount = Number($('moneyInput').value.replace(/\D/g,''));
-    if (!Number.isSafeInteger(amount) || amount < 0) { showToast('Hãy nhập số tiền hợp lệ.'); return; }
-    data.days[selectedDay] = {status:'saved', amount, updatedAt:new Date().toISOString()};
-    save(); const day = selectedDay; closeModal(); render();
-    showToast('Đã lưu ngày ' + day + ' · +' + money(amount));
-    const list = $('dayList'); list.scrollTo({top:list.scrollHeight,behavior:'smooth'});
-  });
-  $('cancelModal').addEventListener('click',closeModal);
-  $('modalBackdrop').addEventListener('click',e=>{if(e.target===$('modalBackdrop'))closeModal();});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-  function showToast(message) {
-    const el=$('toast'); el.textContent=message; el.classList.add('show');
-    clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('show'),2400);
-  }
-  // Pointer-based inertial scrolling for a soft, kinetic feel on touch and trackpads.
-  const scroller = $('dayList');
-  let lastY=0,lastT=0,velocity=0,raf=0;
-  scroller.addEventListener('touchstart',e=>{if(e.touches.length){lastY=e.touches[0].clientY;lastT=performance.now();velocity=0;}},{passive:true});
-  scroller.addEventListener('touchmove',e=>{if(e.touches.length){const now=performance.now(),y=e.touches[0].clientY,dt=Math.max(1,now-lastT);velocity=(lastY-y)/dt;lastY=y;lastT=now;}},{passive:true});
-  scroller.addEventListener('touchend',()=>{
-    cancelAnimationFrame(raf);
-    let v=velocity*16;
-    const tick=()=>{if(Math.abs(v)<.25)return;scroller.scrollTop+=v;v*=.92;raf=requestAnimationFrame(tick);};
-    raf=requestAnimationFrame(tick);
-  },{passive:true});
-  // Navigation with a sliding Liquid Glass indicator.
-  const tabButtons = [...document.querySelectorAll('.tab-button')];
-  const indicator = $('taskbarIndicator');
-  let activeTabIndex=0;
-  function selectTab(name, feedback=true, direction=null) {
-    const index = tabButtons.findIndex(b=>b.dataset.tab===name);
-    if(index<0 || index===activeTabIndex && document.querySelector('.tab-panel.active')?.dataset.panel===name)return;
-    const travel=direction ?? (index>activeTabIndex?1:-1);
-    document.documentElement.style.setProperty('--enter-x',(travel>0?'22px':'-22px'));
-    activeTabIndex=index;
-    tabButtons.forEach(b=>b.classList.toggle('active',b.dataset.tab===name));
-    document.querySelectorAll('.tab-panel').forEach(p=>p.classList.toggle('active',p.dataset.panel===name));
-    indicator.style.transform = `translateX(calc(${index} * (100% + 4px)))`;
-    if(feedback){ tactile(); playFeedback(); const bar=$('taskbar'); if(bar){bar.classList.remove('ripple');void bar.offsetWidth;bar.classList.add('ripple');} }
-    window.scrollTo({top:0,behavior:'smooth'});
-  }
-  let audioContext=null;
-  function playFeedback(){
-    if(!$('soundToggle')?.checked)return;
-    try{
-      const Ctx=window.AudioContext||window.webkitAudioContext;if(!Ctx)return;
-      audioContext=audioContext||new Ctx();if(audioContext.state==='suspended')audioContext.resume();
-      const now=audioContext.currentTime,osc=audioContext.createOscillator(),gain=audioContext.createGain();
-      osc.type='sine';osc.frequency.setValueAtTime(720,now);osc.frequency.exponentialRampToValueAtTime(490,now+.045);
-      gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.045,now+.006);gain.gain.exponentialRampToValueAtTime(.0001,now+.065);
-      osc.connect(gain);gain.connect(audioContext.destination);osc.start(now);osc.stop(now+.07);
-    }catch{}
-  }
-  function tactile(){
-    if(!$('hapticsToggle')?.checked)return;
-    if(navigator.vibrate) { try { navigator.vibrate(12); } catch {} }
-    const active=document.activeElement;
-    if(active && active.matches('button')) { active.classList.remove('tap-bump'); void active.offsetWidth; active.classList.add('tap-bump'); }
-  }
-  tabButtons.forEach(b=>b.addEventListener('click',()=>selectTab(b.dataset.tab)));
-  document.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
-    if(b.classList.contains('tab-button'))return;
-    if($('hapticsToggle')?.checked && navigator.vibrate){try{navigator.vibrate(8)}catch{}}
-    if(!b.classList.contains('tab-button'))playFeedback();
-  }));
-  // Swipe left/right across the page to switch the three main sections.
-  let swipeStart=null;
-  const swipeArea=$('.app');
-  swipeArea.addEventListener('touchstart',e=>{
-    if(e.touches.length!==1 || e.target.closest('button,input,.day-list,.modal')){swipeStart=null;return;}
-    swipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY};
-  },{passive:true});
-  swipeArea.addEventListener('touchend',e=>{
-    if(!swipeStart||!e.changedTouches.length)return;
-    const dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;swipeStart=null;
-    if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.25)return;
-    const current=Math.max(0,tabButtons.findIndex(b=>b.classList.contains('active')));
-    const next=Math.max(0,Math.min(tabButtons.length-1,current+(dx<0?1:-1)));
-    if(next!==current)selectTab(tabButtons[next].dataset.tab,true,dx<0?1:-1);
-  },{passive:true});
-  $('soundToggle').addEventListener('change',()=>{if($('soundToggle').checked)playFeedback();});
-  const THEME_KEY='xiaomi_savings_theme_v1';
-  function applyTheme(theme){
-    document.body.dataset.theme=theme;
-    document.querySelectorAll('[data-theme-choice]').forEach(b=>b.classList.toggle('active',b.dataset.themeChoice===theme));
-    const meta=document.querySelector('meta[name="theme-color"]'); if(meta)meta.content=theme==='dark'?'#111827':'#eef2f8';
-    try{localStorage.setItem(THEME_KEY,theme)}catch{}
-  }
-  document.querySelectorAll('[data-theme-choice]').forEach(b=>b.addEventListener('click',()=>{applyTheme(b.dataset.themeChoice);tactile();showToast('Đã chuyển giao diện '+(b.dataset.themeChoice==='dark'?'tối':'sáng')+'.')}));
-  try{applyTheme(localStorage.getItem(THEME_KEY)==='dark'?'dark':'light')}catch{applyTheme('light')}
-  render();
-})();
-</script>
+
+      let currentAmount = 0;
+      let editingId = null;
+      let audioCtx = null;
+
+      function fmtVND(n) {
+        return Math.round(n || 0).toLocaleString('vi-VN') + ' đ';
+      }
+      function fmtNum(n) {
+        return n > 0 ? Math.round(n).toLocaleString('vi-VN') : '';
+      }
+      function addDays(base, offset) {
+        const parts = (base || '2026-12-12').split('-').map(Number);
+        const dt = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2] + offset));
+        return dt.toISOString().slice(0, 10);
+      }
+      function fmtDate(s) {
+        const p = s.split('-');
+        return p.length === 3 ? p[2] + '/' + p[1] : s;
+      }
+
+      function playSound(kind) {
+        if (!settings.soundEnabled) return;
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const now = audioCtx.currentTime;
+          function drop(t, f1, f2, dur, vol) {
+            const o = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            o.type = 'sine';
+            o.frequency.setValueAtTime(f1, t);
+            o.frequency.exponentialRampToValueAtTime(f2, t + dur * 0.72);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(vol, t + 0.012);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            o.connect(g); g.connect(audioCtx.destination);
+            o.start(t); o.stop(t + dur + 0.02);
+          }
+          if (kind === 'tab') drop(now, 460, 820, 0.085, 0.07);
+          else if (kind === 'skip') drop(now, 340, 230, 0.095, 0.055);
+          else if (kind === 'save') { drop(now, 490, 980, 0.11, 0.08); drop(now + 0.07, 660, 1318, 0.14, 0.07); }
+          else drop(now, 520, 920, 0.075, 0.06);
+        } catch (e) {}
+      }
+
+      function vibrate(ms) {
+        if (!settings.hapticsEnabled || !navigator.vibrate) return;
+        try { navigator.vibrate(ms); } catch (e) {}
+      }
+
+      function persist() {
+        try {
+          localStorage.setItem(DAYS_KEY, JSON.stringify(days));
+          localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        } catch (e) {}
+      }
+
+      function applyTheme() {
+        document.documentElement.classList.toggle('dark', settings.theme === 'dark');
+        document.getElementById('quick-theme-btn').textContent = settings.theme === 'dark' ? 'Sáng' : 'Tối';
+        document.getElementById('sw-theme').classList.toggle('on', settings.theme === 'dark');
+        document.getElementById('sw-sound').classList.toggle('on', settings.soundEnabled);
+        document.getElementById('sw-haptic').classList.toggle('on', settings.hapticsEnabled);
+        document.getElementById('sw-snow').classList.toggle('on', settings.snowEnabled);
+      }
+
+      function render() {
+        days.sort((a, b) => a.dayIndex - b.dayIndex);
+        const total = days.reduce((s, d) => s + (d.status === 'saved' ? d.amount : 0), 0);
+        const pct = settings.targetAmount > 0 ? (total / settings.targetAmount) * 100 : 0;
+        const clampedPct = Math.min(100, Math.max(0, pct));
+        const remain = Math.max(0, settings.targetAmount - total);
+        const savedCount = days.filter(d => d.status === 'saved').length;
+        const skipCount = days.filter(d => d.status === 'skipped').length;
+
+        document.getElementById('summary-kicker').textContent = settings.targetName + ' · Mục tiêu ' + fmtVND(settings.targetAmount);
+        document.getElementById('summary-total').textContent = fmtVND(total);
+        document.getElementById('summary-target').textContent = '/ ' + fmtVND(settings.targetAmount);
+        document.getElementById('summary-pct').textContent = pct.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('summary-remain').textContent = remain > 0 ? 'Còn ' + fmtVND(remain) : 'Đủ mục tiêu!';
+        document.getElementById('summary-bar').style.width = clampedPct + '%';
+        document.getElementById('summary-days').textContent = 'Đã điểm danh ' + days.length + ' ngày';
+        document.getElementById('summary-split').textContent = savedCount + ' ngày góp · ' + skipCount + ' ngày không';
+
+        // Progress tab
+        document.getElementById('orb-fill').style.height = clampedPct + '%';
+        document.getElementById('orb-pct').textContent = pct.toFixed(1).replace('.', ',') + '%';
+        document.getElementById('prog-total').textContent = fmtVND(total);
+        document.getElementById('prog-remain').textContent = remain > 0 ? 'Còn thiếu ' + fmtVND(remain) + ' nữa là đủ' : 'Chúc mừng! Đã đủ mục tiêu!';
+        const avg = days.length > 0 ? total / days.length : 0;
+        document.getElementById('stat-avg').textContent = fmtVND(avg);
+        document.getElementById('stat-saved-days').textContent = savedCount + ' / ' + days.length + ' ngày';
+        document.getElementById('stat-skip-days').textContent = skipCount + ' ngày';
+        document.getElementById('stat-eta').textContent = remain <= 0 ? 'Đã hoàn thành' : (avg > 0 ? '~' + Math.ceil(remain / avg) + ' ngày nữa' : 'Chưa có dữ liệu');
+
+        // Days list
+        const container = document.getElementById('days-container');
+        container.innerHTML = '';
+        days.forEach(d => {
+          const row = document.createElement('div');
+          row.className = 'glass-subtle day-row';
+          row.style.marginBottom = '10px';
+          if (editingId === d.id) {
+            row.style.flexDirection = 'column';
+            row.style.alignItems = 'stretch';
+            row.innerHTML =
+              '<div style="display:flex;justify-content:space-between;align-items:center;">' +
+                '<strong>Sửa Ngày ' + d.dayIndex + ' · ' + fmtDate(d.dateStr) + '</strong>' +
+                '<button type="button" class="btn-edit" data-cancel>Huỷ</button>' +
+              '</div>' +
+              '<div class="input-wrap"><input class="input-box tabular" type="text" inputmode="numeric" pattern="[0-9]*" value="' + (d.amount > 0 ? d.amount : '') + '" data-edit-amt /><span class="suffix">đ</span></div>' +
+              '<div class="actions">' +
+                '<button type="button" class="btn-skip" data-edit-skip>Đổi sang Không</button>' +
+                '<button type="button" class="btn-save" data-edit-save>Lưu thay đổi</button>' +
+              '</div>';
+            row.querySelector('[data-cancel]').onclick = () => { editingId = null; render(); };
+            const amtEl = row.querySelector('[data-edit-amt]');
+            amtEl.oninput = (e) => { e.target.value = e.target.value.replace(/\D/g, ''); };
+            row.querySelector('[data-edit-skip]').onclick = () => {
+              d.status = 'skipped'; d.amount = 0; editingId = null;
+              persist(); render(); playSound('skip'); vibrate(10);
+            };
+            row.querySelector('[data-edit-save]').onclick = () => {
+              const v = parseInt(amtEl.value || '0', 10);
+              if (!v || v <= 0) return;
+              d.status = 'saved'; d.amount = v; editingId = null;
+              persist(); render(); playSound('save'); vibrate([14, 30, 20]);
+            };
+          } else {
+            const saved = d.status === 'saved';
+            row.innerHTML =
+              '<div class="day-left">' +
+                '<div class="day-badge ' + (saved ? 'saved' : 'skipped') + '">' + (saved ? '✓' : '✕') + '</div>' +
+                '<div>' +
+                  '<div class="day-title">Ngày ' + d.dayIndex + ' · ' + fmtDate(d.dateStr) + '</div>' +
+                  '<div class="day-sub">' + (d.note || (saved ? 'Đã góp vào quỹ' : 'Không có tiền hôm nay')) + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="day-right">' +
+                '<span class="day-amt tabular ' + (saved ? 'saved' : 'skipped') + '">' + (saved ? '+' + fmtVND(d.amount) : '0 đ') + '</span>' +
+                '<button type="button" class="btn-edit">Sửa</button>' +
+              '</div>';
+            row.querySelector('.btn-edit').onclick = () => { editingId = d.id; playSound('drop'); render(); };
+          }
+          container.appendChild(row);
+        });
+
+        const nextIdx = days.length > 0 ? days[days.length - 1].dayIndex + 1 : 1;
+        const nextDate = addDays(settings.startDate, nextIdx - 1);
+        document.getElementById('next-day-kicker').textContent = 'Điểm danh hôm nay · Ngày ' + nextIdx;
+        document.getElementById('next-day-date').textContent = fmtDate(nextDate);
+
+        // Goal input
+        const goalInput = document.getElementById('goal-amount-input');
+        if (document.activeElement !== goalInput) {
+          goalInput.value = fmtNum(settings.targetAmount);
+        }
+      }
+
+      // Raw-digit safe input (prevents cursor jumping / 240000 -> 224000 bug)
+      const amtInput = document.getElementById('amount-input');
+      const livePreview = document.getElementById('live-preview');
+      const clearBtn = document.getElementById('clear-input-btn');
+      const errorMsg = document.getElementById('error-msg');
+      let amtFocused = false;
+
+      function syncPresets() {
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+          btn.classList.toggle('selected', Number(btn.dataset.val) === currentAmount);
+        });
+        clearBtn.style.display = currentAmount > 0 ? 'inline-flex' : 'none';
+        livePreview.textContent = amtFocused && currentAmount > 0 ? 'Số tiền đang nhập: ' + fmtVND(currentAmount) : '';
+      }
+
+      amtInput.addEventListener('focus', () => {
+        amtFocused = true;
+        amtInput.value = currentAmount > 0 ? String(currentAmount) : '';
+        syncPresets();
+      });
+      amtInput.addEventListener('blur', () => {
+        amtFocused = false;
+        amtInput.value = currentAmount > 0 ? fmtNum(currentAmount) : '';
+        syncPresets();
+      });
+      amtInput.addEventListener('input', (e) => {
+        const digits = e.target.value.replace(/\D/g, '').replace(/^0+(?=\d)/, '');
+        e.target.value = digits;
+        currentAmount = digits ? Math.min(100000000, parseInt(digits, 10)) : 0;
+        errorMsg.style.display = 'none';
+        syncPresets();
+      });
+      amtInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); document.getElementById('btn-save').click(); }
+      });
+
+      clearBtn.onclick = () => {
+        currentAmount = 0; amtInput.value = ''; syncPresets(); playSound('drop');
+      };
+
+      const presets = [
+        { label: '+20k', val: 20000 },
+        { label: '+50k', val: 50000 },
+        { label: '+100k', val: 100000 },
+        { label: '+200k', val: 200000 },
+        { label: '+500k', val: 500000 }
+      ];
+      const presetsRow = document.getElementById('presets-row');
+      presets.forEach(p => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'preset-btn tabular';
+        b.textContent = p.label; b.dataset.val = p.val;
+        b.onclick = () => {
+          currentAmount = p.val;
+          amtInput.value = amtFocused ? String(p.val) : fmtNum(p.val);
+          errorMsg.style.display = 'none';
+          syncPresets(); playSound('drop'); vibrate(8);
+        };
+        presetsRow.appendChild(b);
+      });
+
+      document.getElementById('btn-save').onclick = () => {
+        if (currentAmount <= 0) {
+          errorMsg.textContent = 'Nhập số tiền góp hoặc nhấn nút Không.';
+          errorMsg.style.display = 'block';
+          const card = document.getElementById('active-day-card');
+          card.classList.remove('shake'); void card.offsetWidth; card.classList.add('shake');
+          playSound('skip'); vibrate(20);
+          return;
+        }
+        const nextIdx = days.length > 0 ? days[days.length - 1].dayIndex + 1 : 1;
+        const noteEl = document.getElementById('note-input');
+        days.push({
+          id: 'day-' + nextIdx,
+          dayIndex: nextIdx,
+          dateStr: addDays(settings.startDate, nextIdx - 1),
+          status: 'saved',
+          amount: currentAmount,
+          note: noteEl.value.trim() || undefined
+        });
+        currentAmount = 0; amtInput.value = ''; noteEl.value = ''; errorMsg.style.display = 'none';
+        syncPresets(); persist(); render(); playSound('save'); vibrate([14, 30, 22]);
+        setTimeout(() => {
+          document.getElementById('active-day-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 60);
+      };
+
+      document.getElementById('btn-skip').onclick = () => {
+        const nextIdx = days.length > 0 ? days[days.length - 1].dayIndex + 1 : 1;
+        const noteEl = document.getElementById('note-input');
+        days.push({
+          id: 'day-' + nextIdx,
+          dayIndex: nextIdx,
+          dateStr: addDays(settings.startDate, nextIdx - 1),
+          status: 'skipped',
+          amount: 0,
+          note: noteEl.value.trim() || undefined
+        });
+        currentAmount = 0; amtInput.value = ''; noteEl.value = ''; errorMsg.style.display = 'none';
+        syncPresets(); persist(); render(); playSound('skip'); vibrate(10);
+        setTimeout(() => {
+          document.getElementById('active-day-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 60);
+      };
+
+      // Taskbar droplet sliding
+      const droplet = document.getElementById('dock-droplet');
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        btn.onclick = () => {
+          const tab = btn.dataset.tab;
+          const idx = Number(btn.dataset.idx);
+          document.querySelectorAll('.dock-btn').forEach(b => b.classList.toggle('active', b === btn));
+          document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + tab));
+          droplet.style.transform = 'translateX(' + (idx * 100) + '%)';
+          droplet.classList.remove('squish'); void droplet.offsetWidth; droplet.classList.add('squish');
+          playSound('tab'); vibrate(12);
+        };
+      });
+
+      // Settings switches
+      function toggleTheme() {
+        settings.theme = settings.theme === 'dark' ? 'light' : 'dark';
+        applyTheme(); persist(); playSound('drop'); vibrate(12);
+      }
+      document.getElementById('quick-theme-btn').onclick = toggleTheme;
+      document.getElementById('sw-theme').onclick = toggleTheme;
+      document.getElementById('sw-sound').onclick = () => {
+        settings.soundEnabled = !settings.soundEnabled;
+        applyTheme(); persist(); playSound('drop'); vibrate(10);
+      };
+      document.getElementById('sw-haptic').onclick = () => {
+        settings.hapticsEnabled = !settings.hapticsEnabled;
+        applyTheme(); persist(); playSound('drop'); vibrate(18);
+      };
+      document.getElementById('sw-snow').onclick = () => {
+        settings.snowEnabled = !settings.snowEnabled;
+        applyTheme(); persist(); playSound('drop'); vibrate(10);
+      };
+
+      const goalInput = document.getElementById('goal-amount-input');
+      goalInput.addEventListener('focus', () => { goalInput.value = String(settings.targetAmount); });
+      goalInput.addEventListener('input', (e) => { e.target.value = e.target.value.replace(/\D/g, ''); });
+      goalInput.addEventListener('blur', () => { goalInput.value = fmtNum(settings.targetAmount); });
+      document.getElementById('btn-save-goal').onclick = () => {
+        const val = parseInt(goalInput.value.replace(/\D/g, '') || '6500000', 10);
+        settings.targetAmount = Math.max(100000, val);
+        persist(); render(); playSound('save'); vibrate([14, 28, 20]);
+      };
+      let confirmReset = false;
+      document.getElementById('btn-reset-all').onclick = (e) => {
+        if (!confirmReset) {
+          confirmReset = true;
+          e.target.textContent = 'Bấm lại để xoá';
+          setTimeout(() => { confirmReset = false; e.target.textContent = 'Đặt lại tất cả'; }, 3000);
+          return;
+        }
+        days = []; confirmReset = false; e.target.textContent = 'Đặt lại tất cả';
+        persist(); render(); playSound('skip'); vibrate(20);
+      };
+
+      // Kinetic momentum drag scroll for mouse & rubber-band edge bounce
+      const kList = document.getElementById('kinetic-list');
+      const kInner = document.getElementById('kinetic-inner');
+      let dragging = false, startY = 0, startTop = 0, lastY = 0, lastT = 0, vel = 0, raf = 0;
+      kList.addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch' || e.target.closest('button,input')) return;
+        cancelAnimationFrame(raf);
+        dragging = true; startY = e.clientY; startTop = kList.scrollTop;
+        lastY = e.clientY; lastT = performance.now(); vel = 0;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const now = performance.now();
+        const dt = Math.max(1, now - lastT);
+        vel = vel * 0.4 + ((lastY - e.clientY) / dt) * 0.6;
+        lastY = e.clientY; lastT = now;
+        const target = startTop - (e.clientY - startY);
+        const max = Math.max(0, kList.scrollHeight - kList.clientHeight);
+        if (target < 0) {
+          kList.scrollTop = 0;
+          kInner.style.transform = 'translateY(' + Math.min(36, -target * 0.25) + 'px)';
+        } else if (target > max) {
+          kList.scrollTop = max;
+          kInner.style.transform = 'translateY(' + (-Math.min(36, (target - max) * 0.25)) + 'px)';
+        } else {
+          kList.scrollTop = target;
+          kInner.style.transform = 'translateY(0)';
+        }
+      });
+      window.addEventListener('pointerup', () => {
+        if (!dragging) return;
+        dragging = false;
+        kInner.style.transform = 'translateY(0)';
+        let v = vel * 16;
+        function step() {
+          if (Math.abs(v) < 0.35) return;
+          kList.scrollTop += v;
+          v *= 0.935;
+          raf = requestAnimationFrame(step);
+        }
+        if (Math.abs(v) > 0.6) raf = requestAnimationFrame(step);
+      });
+
+      // Snowfall canvas
+      const snowCanvas = document.getElementById('snow-canvas');
+      const sCtx = snowCanvas.getContext('2d');
+      let flakes = [];
+      function resizeSnow() {
+        snowCanvas.width = window.innerWidth;
+        snowCanvas.height = window.innerHeight;
+        flakes = Array.from({ length: window.innerWidth < 640 ? 24 : 42 }, () => ({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: 1.2 + Math.random() * 2.2,
+          vy: 0.35 + Math.random() * 0.7,
+          p: Math.random() * 6.28
+        }));
+      }
+      resizeSnow();
+      window.addEventListener('resize', resizeSnow);
+      function drawSnow() {
+        sCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+        if (settings.snowEnabled) {
+          sCtx.fillStyle = settings.theme === 'dark' ? 'rgba(255,255,255,0.55)' : 'rgba(148,163,184,0.45)';
+          for (const f of flakes) {
+            f.y += f.vy; f.p += 0.012; f.x += Math.sin(f.p) * 0.4;
+            if (f.y > snowCanvas.height + 6) { f.y = -6; f.x = Math.random() * snowCanvas.width; }
+            sCtx.beginPath(); sCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2); sCtx.fill();
+          }
+        }
+        requestAnimationFrame(drawSnow);
+      }
+      requestAnimationFrame(drawSnow);
+
+      applyTheme();
+      render();
+    })();
+  </script>
 </body>
 </html>
